@@ -19,12 +19,24 @@ AIBagOfWordsTest >> setUp [
 ]
 
 { #category : 'tests' }
+AIBagOfWordsTest >> testAddIdentifier [
+
+	bag addIdentifier: 'MiEntityBrowser'.
+	self assert: bag sortedCounts equals: {
+			('browser' -> 1).
+			('entity' -> 1) }
+]
+
+{ #category : 'tests' }
 AIBagOfWordsTest >> testAddIdentifiers [
 
-	bag addIdentifiers: 'MiEntityBrowser entitiesBrowser'.
+	bag addIdentifiers: #( #MiEntityBrowser 'entitiesBrowser' #'MooseIDE-Core' ).
 	self assert: bag sortedCounts equals: {
 			('browser' -> 2).
-			('entities' -> 2) }
+			('entities' -> 2).
+			('core' -> 1).
+			('ide' -> 1).
+			('moose' -> 1) }
 ]
 
 { #category : 'tests' }

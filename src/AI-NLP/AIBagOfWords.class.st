@@ -4,7 +4,7 @@ I count the words of a text, merging the forms of a word (singular and plural, v
 ## Collaborators & Context
 - A stemmer (anything answering #stem:, AIPorterStemmer by default) gives the stem a word is counted under.
 - Stopwords (a collection of lowercase words, AIStopwordsEngNLTK by default) are left out: grammatical words ('for', 'is', 'the').
-- AIIdentifierTokenizer gives the words of program identifiers (#addIdentifiers:).
+- AIIdentifierTokenizer gives the words of program identifiers (#addIdentifier:, #addIdentifiers:).
 
 ## Assumptions & Invariants
 - Words are lowercased before anything else.
@@ -13,17 +13,18 @@ I count the words of a text, merging the forms of a word (singular and plural, v
 - A stem is shown as its most frequent form, the alphabetically first one on a tie: 'entities' and 'entity' are counted together and shown as the more frequent of the two.
 
 ## Main API
-- add: aWord, addAll: aCollection, addIdentifiers: aString — count words.
+- add: aWord, addAll: aCollection — count words.
+- addIdentifier: aString, addIdentifiers: aCollection — count the words of program identifiers ('MooseIDE-Core', #MiEntityBrowser, #at:put:).
 - ignoreWords: aCollection, minimumSize: anInteger, stopwords: aCollection, stemmer: aStemmer — configure, before adding words.
 - occurrencesOf: aWord — the count of the stem of aWord.
 - sortedCounts — form -> count associations, most frequent first.
 - size — the number of words counted.
 
-Example, the bag of words of a file of identifiers:
+Example, the bag of words of a file of identifiers, one per line:
 	| bag |
 	bag := AIBagOfWords new
 		ignoreWords: #( 'mi' );
-		addIdentifiers: 'identifiers.txt' asFileReference contents;
+		addIdentifiers: 'identifiers.txt' asFileReference contents lines;
 		yourself.
 	bag sortedCounts
 "
@@ -59,10 +60,19 @@ AIBagOfWords >> addAll: aCollection [
 ]
 
 { #category : 'adding' }
-AIBagOfWords >> addIdentifiers: aString [
-	"Count the words of the program identifiers in aString (see AIIdentifierTokenizer)"
+AIBagOfWords >> addIdentifier: aString [
+	"Count the words of the program identifier aString (see AIIdentifierTokenizer)"
 
 	self addAll: (AIIdentifierTokenizer new tokenize: aString)
+]
+
+{ #category : 'adding' }
+AIBagOfWords >> addIdentifiers: aCollection [
+	"Count the words of each program identifier of aCollection (see AIIdentifierTokenizer)"
+
+	| tokenizer |
+	tokenizer := AIIdentifierTokenizer new.
+	aCollection do: [ :each | self addAll: (tokenizer tokenize: each) ]
 ]
 
 { #category : 'configuring' }
