@@ -1,15 +1,17 @@
 Class {
-	#name : #AIBigramPosTagger,
-	#superclass : #Object,
+	#name : 'AIBigramPosTagger',
+	#superclass : 'Object',
 	#instVars : [
 		'trainData',
 		'trainTokens',
 		'hiddenStates'
 	],
-	#category : #'AI-NLP-PoS'
+	#category : 'AI-NLP-PoS',
+	#package : 'AI-NLP',
+	#tag : 'PoS'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIBigramPosTagger >> computeEmissionProbabilities [ 
 	|countOfTags countOfWordGivenTags probabilityOfWordGivenTag|
 	countOfTags := hiddenStates asBag.
@@ -22,7 +24,7 @@ AIBigramPosTagger >> computeEmissionProbabilities [
  	^probabilityOfWordGivenTag 
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIBigramPosTagger >> computeTransitionProbabilities [
 	|transitionProbabilities nHiddenStateCount historyHiddenStateCount|
 	transitionProbabilities := Dictionary new.
@@ -35,7 +37,7 @@ AIBigramPosTagger >> computeTransitionProbabilities [
 	^transitionProbabilities
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIBigramPosTagger >> ngrams: value elements: aCollection padWith: padSymbol [
 	| elements |
 	elements := aCollection asOrderedCollection.
@@ -47,7 +49,7 @@ AIBigramPosTagger >> ngrams: value elements: aCollection padWith: padSymbol [
 	^ elements ngrams: value.
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIBigramPosTagger >> trainOn: anArrayOfArrays [
 	|hmm |
 	trainData := anArrayOfArrays.

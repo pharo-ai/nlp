@@ -1,22 +1,24 @@
 Class {
-	#name : #AIStemmer,
-	#superclass : #Object,
+	#name : 'AIStemmer',
+	#superclass : 'Object',
 	#instVars : [
 		'cache'
 	],
 	#classVars : [
 		'English'
 	],
-	#category : #'AI-NLP-Stemmer'
+	#category : 'AI-NLP-Stemmer',
+	#package : 'AI-NLP',
+	#tag : 'Stemmer'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIStemmer class >> stem: aTerm [
 
 	^ self new stem: aTerm
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIStemmer >> cache [
 	"Answer the cache of stemmed words."
 	
@@ -25,14 +27,14 @@ AIStemmer >> cache [
 		ifFalse: [cache]
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 AIStemmer >> purgeCache [
 	"Clear the recievers cache of stemmed words."
 	
 	cache := nil
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIStemmer >> stem: aString [
 	"Answer the the morphological root of a word, ie removes its suffix."
 	

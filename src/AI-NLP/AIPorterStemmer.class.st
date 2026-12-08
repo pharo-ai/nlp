@@ -1,20 +1,22 @@
 Class {
-	#name : #AIPorterStemmer,
-	#superclass : #AIAbstractStemmer,
-	#category : #'AI-NLP-Stemmer'
+	#name : 'AIPorterStemmer',
+	#superclass : 'AIAbstractStemmer',
+	#category : 'AI-NLP-Stemmer',
+	#package : 'AI-NLP',
+	#tag : 'Stemmer'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 AIPorterStemmer class >> for: aString [
     ^ super new initialize: aString.
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 AIPorterStemmer class >> new [
     self shouldNotImplement.
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 AIPorterStemmer class >> stemOf: anObject [
 	" Use anObject to answer a <Collection> of stemmed objects "
 	
@@ -24,18 +26,18 @@ AIPorterStemmer class >> stemOf: anObject [
 
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AIPorterStemmer >> initialize: aString [
     string := aString asLowercase.
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 AIPorterStemmer >> isVowelAt: anIndex [
 	
 	^#eaoiuy includes: (string at: anIndex)
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 AIPorterStemmer >> performStemming: aString [
 	"Performs the Porter stemming algrothim. More see:
 	M. Porter, An algorithm for suffix stripping, Program (1980)/ Vol. 14, No. 3, 130-137"
@@ -58,28 +60,28 @@ AIPorterStemmer >> performStemming: aString [
 	^string
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 AIPorterStemmer >> performStemmingFromCharacter: aCharacter [ 
 	" Private - See comment in #stemOf: "
 
 	^ aCharacter
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 AIPorterStemmer >> performStemmingFromSequenceableCollection: aCollection [ 
 	" Private - See comment in #stemOf: "
 
 	^ aCollection collect: [ : obj | self performStemming: obj ].
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 AIPorterStemmer >> performStemmingFromString: aString [ 
 	" Private - See comment in #stemOf: "
 
 	^ self performStemming: aString.
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 AIPorterStemmer >> preprocessing [
 	
 	string first = $y ifTrue: [string at: 1 put: $Y].
@@ -91,7 +93,7 @@ AIPorterStemmer >> preprocessing [
 				ifTrue: [string at: index put: $Y]]
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 AIPorterStemmer >> stemEndsWithConsonantVowelConsonant [
 	
 	^cursor >= 3
@@ -103,7 +105,7 @@ AIPorterStemmer >> stemEndsWithConsonantVowelConsonant [
 							[(self isVowelAt: cursor - 1) and: [self isConsonantAt: cursor - 2]]]]
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 AIPorterStemmer >> stemEndsWithDoubleConsonant [
 	"comment stating purpose of message"
 	
@@ -113,7 +115,7 @@ AIPorterStemmer >> stemEndsWithDoubleConsonant [
 				and: [self isConsonantAt: cursor]]
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 AIPorterStemmer >> stemIncludesVowel [
 	"comment stating purpose of message"
 	
@@ -123,7 +125,7 @@ AIPorterStemmer >> stemIncludesVowel [
 	^false
 ]
 
-{ #category : #pages }
+{ #category : 'pages' }
 AIPorterStemmer >> step1a [
 	"comment stating purpose of message"
 	
@@ -148,7 +150,7 @@ AIPorterStemmer >> step1a [
 										to: string size - 1.^self]]]]
 ]
 
-{ #category : #pages }
+{ #category : 'pages' }
 AIPorterStemmer >> step1b [
 	"comment stating purpose of message"
 	
@@ -181,7 +183,7 @@ AIPorterStemmer >> step1b [
 				ifTrue: [self setSuffix: 'e']]
 ]
 
-{ #category : #pages }
+{ #category : 'pages' }
 AIPorterStemmer >> step1c [
 	
 	(((self endsWith: 'y') or: [self endsWith: 'Y'])
@@ -192,7 +194,7 @@ AIPorterStemmer >> step1c [
 				put: $i. ^self]
 ]
 
-{ #category : #pages }
+{ #category : 'pages' }
 AIPorterStemmer >> step2 [
 	"comment stating purpose of message"
 	
@@ -205,7 +207,7 @@ AIPorterStemmer >> step2 [
 					^self]]
 ]
 
-{ #category : #pages }
+{ #category : 'pages' }
 AIPorterStemmer >> step3 [
 	
 	#(#(#ative #'') #(#icate #ic) #(#alize #al) #(#iciti #ic) #(#ical #ic) #(#ness #'') #(#ful #''))
@@ -217,7 +219,7 @@ AIPorterStemmer >> step3 [
 					^self]]
 ]
 
-{ #category : #pages }
+{ #category : 'pages' }
 AIPorterStemmer >> step4 [
 	
 	#(#ement #ance #ence #able #ible #ment)
@@ -242,7 +244,7 @@ AIPorterStemmer >> step4 [
 					^self]]
 ]
 
-{ #category : #pages }
+{ #category : 'pages' }
 AIPorterStemmer >> step5a [
 	
 	cursor := string size - 1.
@@ -256,7 +258,7 @@ AIPorterStemmer >> step5a [
 			^self]
 ]
 
-{ #category : #pages }
+{ #category : 'pages' }
 AIPorterStemmer >> step5b [
 	
 	cursor := string size.
@@ -264,7 +266,7 @@ AIPorterStemmer >> step5b [
 		ifTrue: [self setSuffix: 'l'. ^self]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIPorterStemmer >> string [ 
 	^string
 ]

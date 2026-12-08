@@ -1,10 +1,12 @@
 Class {
-	#name : #AISpacyDependencyParser,
-	#superclass : #AIBridgeObject,
-	#category : #'AI-NLP-Spacy'
+	#name : 'AISpacyDependencyParser',
+	#superclass : 'AIBridgeObject',
+	#category : 'AI-NLP-Spacy',
+	#package : 'AI-NLP',
+	#tag : 'Spacy'
 }
 
-{ #category : #private }
+{ #category : 'private' }
 AISpacyDependencyParser >> buildPythonScript: aString [
 
 	^ String streamContents: [ : stream |
@@ -24,7 +26,7 @@ for token in doc:
 	relations.append(pair)'. ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AISpacyDependencyParser >> raw_parse: aString [
 
 	| dependencyParseString |

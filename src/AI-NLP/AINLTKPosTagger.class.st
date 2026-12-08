@@ -1,10 +1,12 @@
 Class {
-	#name : #AINLTKPosTagger,
-	#superclass : #AIBridgeObject,
-	#category : #'AI-NLP-NLTK'
+	#name : 'AINLTKPosTagger',
+	#superclass : 'AIBridgeObject',
+	#category : 'AI-NLP-NLTK',
+	#package : 'AI-NLP',
+	#tag : 'NLTK'
 }
 
-{ #category : #private }
+{ #category : 'private' }
 AINLTKPosTagger >> buildPythonScript: aString [
 
 	^ String streamContents: [ : stream |
@@ -17,7 +19,7 @@ postags = nltk.pos_tag(tokens)
 ' ]
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 AINLTKPosTagger >> raw_parse: aString [
 	
 	self bridge sendMessage: (self buildPythonScript: aString).

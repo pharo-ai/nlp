@@ -1,6 +1,6 @@
-Extension { #name : #Character }
+Extension { #name : 'Character' }
 
-{ #category : #'*AI-NLP' }
+{ #category : '*AI-NLP' }
 Character >> stemFrom: aPGPorterStemmer [ 
 	" See comment in #stemOf: "
 

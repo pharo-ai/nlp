@@ -1,6 +1,6 @@
-Extension { #name : #String }
+Extension { #name : 'String' }
 
-{ #category : #'*AI-NLP' }
+{ #category : '*AI-NLP' }
 String >> removeSpecialArtifacts [
 	" Anwer a <String> with the receiver's copy without special artifacts defined in the default word tokenizer "
 
@@ -10,7 +10,7 @@ String >> removeSpecialArtifacts [
 	^ (wordString copyWithoutAll: ':.,()><-*?¿!"%$^&/§\#=[]{}') trimBoth
 ]
 
-{ #category : #'*AI-NLP' }
+{ #category : '*AI-NLP' }
 String >> removeSpecialArtifacts: artifactsCollection [
 	" Anwer a <String> with the receiver's copy without special artifacts defined in artifactsCollection "
 	
@@ -19,7 +19,7 @@ String >> removeSpecialArtifacts: artifactsCollection [
 		ifFalse: [ (self findBetweenSubstrings: artifactsCollection) joinUsing: ' ' ].
 ]
 
-{ #category : #'*AI-NLP' }
+{ #category : '*AI-NLP' }
 String >> stemFrom: aPGPorterStemmer [ 
 	" See comment in #stemOf: "
 
@@ -27,7 +27,7 @@ String >> stemFrom: aPGPorterStemmer [
 
 ]
 
-{ #category : #'*AI-NLP' }
+{ #category : '*AI-NLP' }
 String >> tokenize [
 	" Answer a <Collection> of <String> each one representing the receiver's tokens "
 

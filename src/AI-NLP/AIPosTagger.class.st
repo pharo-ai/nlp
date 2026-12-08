@@ -1,16 +1,18 @@
 Class {
-	#name : #AIPosTagger,
-	#superclass : #Object,
+	#name : 'AIPosTagger',
+	#superclass : 'Object',
 	#instVars : [
 		'trainData',
 		'order',
 		'hiddenStates',
 		'trainTokens'
 	],
-	#category : #'AI-NLP-PoS'
+	#category : 'AI-NLP-PoS',
+	#package : 'AI-NLP',
+	#tag : 'PoS'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIPosTagger >> computeEmissionProbabilities [
 	|countOfTag countOfWordGivenTag probabilityOfWordGivenTag|
 	
@@ -19,7 +21,7 @@ AIPosTagger >> computeEmissionProbabilities [
 	probabilityOfWordGivenTag := 0.
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIPosTagger >> computeTransitionProbabilities [
 	|transitionProbabilities nHiddenStateCount historyHiddenStateCount|
 	transitionProbabilities := Dictionary new.
@@ -32,7 +34,7 @@ AIPosTagger >> computeTransitionProbabilities [
 	^transitionProbabilities
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIPosTagger >> ngrams: value elements: aCollection padWith: padSymbol [
 	| elements |
 	elements := aCollection asOrderedCollection.
@@ -44,7 +46,7 @@ AIPosTagger >> ngrams: value elements: aCollection padWith: padSymbol [
 	^ elements ngrams: value.
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIPosTagger >> trainOn: anArrayOfArrays order: value [
 
 	order := value.
