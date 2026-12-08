@@ -18,11 +18,13 @@ BaselineOfAINLP >> baseline: spec [
 				baseline: 'AILinearAlgebra'
 				with: [ spec repository: 'github://pharo-ai/linear-algebra/src' ];
 				baseline: 'DataFrame'
-				with: [ spec repository: 'github://PolyMathOrg/DataFrame/src' ].
+				with: [ spec repository: 'github://PolyMathOrg/DataFrame/src' ];
+				baseline: 'CollectionExtensions'
+				with: [ spec repository: 'github://pharo-contributions/CollectionExtensions:v1.x.x/src' ].
 
 			"Packages"
 				spec 
-					package: 'AI-NLP'					with: [ spec requires: #('AIStopwords' 'AILinearAlgebra' 'DataFrame') ];
+					package: 'AI-NLP'					with: [ spec requires: #('AIStopwords' 'AILinearAlgebra' 'DataFrame' 'CollectionExtensions') ];
 					package: 'AI-NLP-Tests'			with: [ spec requires: #('AI-NLP') ].
 		
 				spec
