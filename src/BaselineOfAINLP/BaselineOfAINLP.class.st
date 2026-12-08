@@ -1,10 +1,11 @@
 Class {
-	#name : #BaselineOfAINLP,
-	#superclass : #BaselineOf,
-	#category : #BaselineOfAINLP
+	#name : 'BaselineOfAINLP',
+	#superclass : 'BaselineOf',
+	#category : 'BaselineOfAINLP',
+	#package : 'BaselineOfAINLP'
 }
 
-{ #category : #baselines }
+{ #category : 'baselines' }
 BaselineOfAINLP >> baseline: spec [
   <baseline>
 	spec

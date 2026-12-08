@@ -22,8 +22,8 @@ Public methods:
 Keywords: message socket, python
 "
 Class {
-	#name : #AIAtlasBridge,
-	#superclass : #Object,
+	#name : 'AIAtlasBridge',
+	#superclass : 'Object',
 	#instVars : [
 		'port',
 		'stream',
@@ -32,10 +32,12 @@ Class {
 	#classInstVars : [
 		'port'
 	],
-	#category : #'AI-NLP-Core'
+	#category : 'AI-NLP-Core',
+	#package : 'AI-NLP',
+	#tag : 'Core'
 }
 
-{ #category : #visiting }
+{ #category : 'visiting' }
 AIAtlasBridge >> acceptConnection [
 	| errString |
 	
@@ -48,19 +50,19 @@ AIAtlasBridge >> acceptConnection [
 	self stream close.
 ]
 
-{ #category : #defaults }
+{ #category : 'defaults' }
 AIAtlasBridge >> defaultHost [
 
 	^ '127.0.0.1' 
 ]
 
-{ #category : #defaults }
+{ #category : 'defaults' }
 AIAtlasBridge >> defaultPort [
 
 	^ 4000
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIAtlasBridge >> getValue: aString [
 	"similar to sendMessage but this method also return the python value "
 
@@ -84,14 +86,14 @@ AIAtlasBridge >> getValue: aString [
 	stream close.
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIAtlasBridge >> host [
 
 	^ host
 		ifNil: [ host := self defaultHost ]
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AIAtlasBridge >> initializeSocketStream [
 
 	^ SocketStream 
@@ -99,31 +101,31 @@ AIAtlasBridge >> initializeSocketStream [
 		port: self port.
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 AIAtlasBridge >> isErrorResponse: aString [
 
 	^ aString matchesRegex: '.*end of error.*'
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIAtlasBridge >> port [
 	"Return the port where the TCP echo service runs"
 	^ port
 		ifNil: [ port := self defaultPort ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIAtlasBridge >> port: anObject [
 	port := anObject
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 AIAtlasBridge >> sendCommand: aString [
 
 	self stream sendCommand: aString
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 AIAtlasBridge >> sendMessage: aString [
 
 	| errString |
@@ -139,14 +141,14 @@ AIAtlasBridge >> sendMessage: aString [
 
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIAtlasBridge >> stream [
 
 	^ stream
 		ifNil: [ stream := self initializeSocketStream ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIAtlasBridge >> stream: anObject [
 	stream := anObject
 ]

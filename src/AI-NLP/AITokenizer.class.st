@@ -19,29 +19,31 @@ Instance Variables
     Implementation Points
 "
 Class {
-	#name : #AITokenizer,
-	#superclass : #Object,
+	#name : 'AITokenizer',
+	#superclass : 'Object',
 	#instVars : [
 		'specialCharset'
 	],
-	#category : #'AI-NLP-Tokenizer'
+	#category : 'AI-NLP-Tokenizer',
+	#package : 'AI-NLP',
+	#tag : 'Tokenizer'
 }
 
-{ #category : #defaults }
+{ #category : 'defaults' }
 AITokenizer >> defaultSpecialCharset [
 	" Answer a <String> with Character(s) to be considered as special for the receiver "
 
 	^ '+\*~<>=@,%|&?!(){}[]:;' 
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 AITokenizer >> isSpecial: char [
 	" Answer whether the receiver is one of the special characters "
 
 	^ self specialCharset includes: char
 ]
 
-{ #category : #tokenizing }
+{ #category : 'tokenizing' }
 AITokenizer >> sentenceTokenize: aString [
 	| streamPointer cur sent sentenceCollection |
 	streamPointer := ReadStream on: aString.
@@ -60,7 +62,7 @@ AITokenizer >> sentenceTokenize: aString [
 	^ sentenceCollection asArray.
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AITokenizer >> specialCharset [
 	" Answer a <String> containing the receiver's special Character(s) "
 
@@ -68,27 +70,27 @@ AITokenizer >> specialCharset [
 		ifNil: [ specialCharset := self defaultSpecialCharset ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AITokenizer >> specialCharset: aString [
 
 	specialCharset := aString
 ]
 
-{ #category : #parsing }
+{ #category : 'parsing' }
 AITokenizer >> tokenize: aDocOrString [
 	" Consider a Sequence to be whatever is between $., $? or $!, followed by a space. "
 
 	^ (self sentenceTokenize: aDocOrString) collect: [ :each | self wordTokenize: each ]
 ]
 
-{ #category : #tokenizing }
+{ #category : 'tokenizing' }
 AITokenizer >> tokenizeFlatten: aDocOrString [
 	|sentences|
 	sentences := self sentenceTokenize: aDocOrString.
 	^ (sentences collect: [ :each | self wordTokenize: each ]) flatCollect: [ :e | e ]
 ]
 
-{ #category : #tokenizing }
+{ #category : 'tokenizing' }
 AITokenizer >> wordTokenize: aString [
 	| streamPointer cur word wordCollection |
 	

@@ -1,1 +1,1 @@
-Package { #name : #'AI-NLP' }
+Package { #name : 'AI-NLP' }

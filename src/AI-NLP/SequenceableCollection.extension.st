@@ -1,6 +1,6 @@
-Extension { #name : #SequenceableCollection }
+Extension { #name : 'SequenceableCollection' }
 
-{ #category : #'*AI-NLP' }
+{ #category : '*AI-NLP' }
 SequenceableCollection >> stemFrom: aPGPorterStemmer [ 
 	" See comment in #stemOf: "
 
@@ -8,7 +8,7 @@ SequenceableCollection >> stemFrom: aPGPorterStemmer [
 
 ]
 
-{ #category : #'*AI-NLP' }
+{ #category : '*AI-NLP' }
 SequenceableCollection >> stemUsingPorter [
 	" Answer a <Collection> of stemmed terms using the Porter algorithm "
 

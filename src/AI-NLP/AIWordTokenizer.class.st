@@ -23,25 +23,27 @@ Public methods:
 Keywords: tokenize
 "
 Class {
-	#name : #AIWordTokenizer,
-	#superclass : #AITokenizer,
+	#name : 'AIWordTokenizer',
+	#superclass : 'AITokenizer',
 	#instVars : [
 		'skipSpecial'
 	],
 	#classVars : [
 		'SpecialArtifacts'
 	],
-	#category : #'AI-NLP-Tokenizer'
+	#category : 'AI-NLP-Tokenizer',
+	#package : 'AI-NLP',
+	#tag : 'Tokenizer'
 }
 
-{ #category : #defaults }
+{ #category : 'defaults' }
 AIWordTokenizer class >> emojisAndHtmlCharacters [
 	" Answer a <Collection> of <String> commonly found in HTML text "
 
 	^ #('<br />' ':-)' ':-(' ':)' ':(' )
 ]
 
-{ #category : #defaults }
+{ #category : 'defaults' }
 AIWordTokenizer class >> garbageCharacters [
 	" Generate them in reverse order so larger occurrences can be detected first. (on hold - #reversed - until https://github.com/pharo-project/pharo/issues/6191 gets fixed) "
 
@@ -52,7 +54,7 @@ AIWordTokenizer class >> garbageCharacters [
 	^ garbageCharacters asArray
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AIWordTokenizer class >> initializeSpecialArtifacts [
 
 	^ Array streamContents: [ : stream | 
@@ -61,7 +63,7 @@ AIWordTokenizer class >> initializeSpecialArtifacts [
 			<< self garbageCharacters ]
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AIWordTokenizer class >> reset [
 	<script>
 
@@ -69,7 +71,7 @@ AIWordTokenizer class >> reset [
 
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIWordTokenizer class >> specialArtifacts [
 	" Answer a <Collection> of <String> representing artifacts commonly found in natural language written text. "
 
@@ -80,21 +82,21 @@ AIWordTokenizer class >> specialArtifacts [
 
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIWordTokenizer >> beSkipSpecial [
 	" Set the receiver to skip special characters from the resulting tokens "
 
 	skipSpecial := true
 ]
 
-{ #category : #defaults }
+{ #category : 'defaults' }
 AIWordTokenizer >> defaultSpecialCharset [
 	" Answer a <String> with Character(s) to be considered as special for the receiver "
 
 	^ '+\*~<>=@,%|&?!(){}[]:;."''-'
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AIWordTokenizer >> initialize [
 	" Private - Initialize the receiver's state to consider special word tokenizers "
 
@@ -102,7 +104,7 @@ AIWordTokenizer >> initialize [
 	self beSkipSpecial.	
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AIWordTokenizer >> isSkipSpecial [
 	" Answer a <Boolean>. If <false>, special characters are added into collected tokens "
 
@@ -110,7 +112,7 @@ AIWordTokenizer >> isSkipSpecial [
 		ifNil: [ skipSpecial := false ]
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 AIWordTokenizer >> nextIsInvalid: aStream [
 	" Private - Answer <true> if the next character from aStream is invalid. Skip special characters from aStream if receiver's was set to do it "
 
@@ -119,14 +121,14 @@ AIWordTokenizer >> nextIsInvalid: aStream [
 	^ aStream atEnd
 ]
 
-{ #category : #tokenizing }
+{ #category : 'tokenizing' }
 AIWordTokenizer >> tokenize: aDocOrString [
 	" Consider a aDocOrString tokenizable by spaces. Answer a <Collection> of <String> each one a token "
 
 	^ self wordTokenize: aDocOrString
 ]
 
-{ #category : #tokenizing }
+{ #category : 'tokenizing' }
 AIWordTokenizer >> wordTokenize: aString [
 	" Private - Tokenize aString into wordCollection. Answer a <Collection> of <String> with tokenized words.  "
 

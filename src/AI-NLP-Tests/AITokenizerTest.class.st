@@ -1,19 +1,20 @@
 Class {
-	#name : #AITokenizerTest,
-	#superclass : #TestCase,
+	#name : 'AITokenizerTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'tokenizer'
 	],
-	#category : #'AI-NLP-Tests'
+	#category : 'AI-NLP-Tests',
+	#package : 'AI-NLP-Tests'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 AITokenizerTest >> setUp [
 	super setUp.
 	tokenizer := AITokenizer new.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AITokenizerTest >> testSentenceLevelTokenization [
 	"Testing tokenization at a sentence level for multi sentence docs"
 	| text result expected |
@@ -23,7 +24,7 @@ AITokenizerTest >> testSentenceLevelTokenization [
 	self assert: result equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AITokenizerTest >> testSentenceLevelTokenizationOnSingleSent [
 	"Testing tokenization at a sentence level for only one sentence"
 	| text result expected |
@@ -33,7 +34,7 @@ AITokenizerTest >> testSentenceLevelTokenizationOnSingleSent [
 	self assert: result equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AITokenizerTest >> testTokenize [
 	"The simplest example of tokenization. Split string of words separated by spaces into an array of words"
 	| text result expected |
@@ -43,7 +44,7 @@ AITokenizerTest >> testTokenize [
 	self assert: result equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AITokenizerTest >> testTokenizeFlatten [
 	|result expected text|
 	
@@ -55,7 +56,7 @@ AITokenizerTest >> testTokenizeFlatten [
 	self assert: result equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AITokenizerTest >> testTokenizeWithAbbreviations [
 	"Tokenize a sentence with abbreviations. Each abbreviation should be treated as a single token"
 	| text result expected |
@@ -65,7 +66,7 @@ AITokenizerTest >> testTokenizeWithAbbreviations [
 	self assert: result equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AITokenizerTest >> testTokenizeWithAbbreviationsWithNumbers [
 	"Tokenize a sentence with numbers. Each number should be treated as a single token"
 	| text result expected |
@@ -75,7 +76,7 @@ AITokenizerTest >> testTokenizeWithAbbreviationsWithNumbers [
 	self assert: result equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AITokenizerTest >> testTokenizeWithApostrophe [
 	"Word that has anapostrophe must be treated as a single token"
 	| text result expected |
@@ -85,7 +86,7 @@ AITokenizerTest >> testTokenizeWithApostrophe [
 	self assert: result equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AITokenizerTest >> testTokenizeWithPunctuation [
 	"Tokenize a sentence with punctuation. Every individual punctuation symbol must be considered as a separate token"
 	| text result expected |

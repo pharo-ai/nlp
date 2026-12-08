@@ -1,10 +1,12 @@
 Class {
-	#name : #AISpacyNER,
-	#superclass : #AIBridgeObject,
-	#category : #'AI-NLP-Spacy'
+	#name : 'AISpacyNER',
+	#superclass : 'AIBridgeObject',
+	#category : 'AI-NLP-Spacy',
+	#package : 'AI-NLP',
+	#tag : 'Spacy'
 }
 
-{ #category : #private }
+{ #category : 'private' }
 AISpacyNER >> buildPythonScript: aString [
 
 	^ String streamContents: [ : stream |
@@ -22,7 +24,7 @@ for ent in doc.ents:
 	ents.append(pair).' ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AISpacyNER >> raw_parse: aString [
 
 	| nerString |

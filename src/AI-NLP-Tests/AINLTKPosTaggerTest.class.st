@@ -2,32 +2,33 @@
 An AINLTKPosTaggerTest is a test class for testing the behavior of AINLTKPosTagger
 "
 Class {
-	#name : #AINLTKPosTaggerTest,
-	#superclass : #TestCase,
+	#name : 'AINLTKPosTaggerTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'nltkPosTagger'
 	],
-	#category : #'AI-NLP-Tests'
+	#category : 'AI-NLP-Tests',
+	#package : 'AI-NLP-Tests'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AINLTKPosTaggerTest >> nltkPosTagger [
 	^ nltkPosTagger
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AINLTKPosTaggerTest >> nltkPosTagger: anObject [
 	nltkPosTagger := anObject
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 AINLTKPosTaggerTest >> setUp [
 	"Hooks that subclasses may override to define the fixture of test."
 
 	nltkPosTagger := AINLTKPosTagger new.
 ]
 
-{ #category : #test }
+{ #category : 'test' }
 AINLTKPosTaggerTest >> testBuildPythonScript [
 
 	| expected obtained |
